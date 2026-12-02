@@ -20,19 +20,17 @@ jobs:
         include:
           - name: Linux AppImage
             os: ubuntu-22.04
-            target: x86_64-unknown-linux-gnu
+            targets: x86_64-unknown-linux-gnu
             formats: appimage
           - name: Windows MSI
             os: windows-latest
-            target: x86_64-pc-windows-msvc
+            targets: x86_64-pc-windows-msvc
             formats: wix
-          - name: macOS Apple Silicon
+          # One runner builds both Macs: GitHub often has no second macOS
+          # runner free, and the Intel build cross-compiles fine on arm64.
+          - name: macOS
             os: macos-latest
-            target: aarch64-apple-darwin
-            formats: dmg
-          - name: macOS Intel
-            os: macos-latest
-            target: x86_64-apple-darwin
+            targets: aarch64-apple-darwin,x86_64-apple-darwin
             formats: dmg
     runs-on: ${{ matrix.os }}
     steps:
@@ -40,11 +38,11 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: ${{ matrix.targets }}
 
       - uses: Swatinem/rust-cache@v2
         with:
-          key: ${{ matrix.target }}
+          key: ${{ matrix.name }}
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
@@ -68,17 +66,20 @@ jobs:
       - name: Install cargo-packager
         run: cargo install cargo-packager --locked
 
-      - name: Build
-        run: cargo build --release --locked --target ${{ matrix.target }}
-
-      - name: Package
-        run: cargo packager --release --target ${{ matrix.target }} --formats ${{ matrix.formats }}
+      - name: Build and package
+        shell: bash
+        run: |
+          targets="${{ matrix.targets }}"
+          for target in ${targets//,/ }; do
+            cargo build --release --locked --target "$target"
+            cargo packager --release --target "$target" --formats ${{ matrix.formats }}
+          done
         env:
           NO_STRIP: "1"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.target }}
+          name: ${{ matrix.formats }}
           if-no-files-found: error
           path: |
             dist/*.AppImage
