@@ -19,7 +19,7 @@ if [ "$(uname)" = "Linux" ]; then
 		> "$data/applications/livesplit-rs.desktop"
 	chmod 644 "$data/applications/livesplit-rs.desktop"
 	command -v update-desktop-database >/dev/null && update-desktop-database "$data/applications" || true
-	command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q "$data/icons/hicolor" || true
+	command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q "$data/icons/hicolor" 2>/dev/null || true
 fi
 
 echo "Installed livesplit-rs to $prefix/bin/livesplit-rs"
