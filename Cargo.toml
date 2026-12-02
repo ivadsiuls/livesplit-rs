@@ -1,0 +1,28 @@
+[package]
+name = "livesplit-rs"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "A port of the LiveSplit speedrun timer to Linux and macOS, written in Rust with GPUI."
+repository = "https://github.com/ivadsiuls/livesplit-rs"
+
+[[bin]]
+name = "livesplit-rs"
+path = "src/main.rs"
+
+[dependencies]
+gpui-kit = "0.12"
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.15", features = ["wayland", "x11"] }
+livesplit-core = { git = "https://github.com/LiveSplit/livesplit-core", features = ["software-rendering", "font-loading", "auto-splitting"] }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+log = "0.4"
+env_logger = "0.11"
+flume = "0.11"
+image = { version = "0.25", default-features = false }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

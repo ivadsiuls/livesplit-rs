@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=LiveSplit
+GenericName=Speedrun Timer
+Comment=A port of the LiveSplit speedrun timer
+Exec=livesplit-rs %f
+Icon=livesplit-rs
+Terminal=false
+Categories=Game;Utility;
+MimeType=application/x-livesplit-splits;
+StartupWMClass=livesplit-rs
