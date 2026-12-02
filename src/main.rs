@@ -1,4 +1,7 @@
-//! livesplit-rs: a port of the LiveSplit speedrun timer to Linux and macOS.
+//! livesplit-rs: a port of the LiveSplit speedrun timer to Linux, macOS and Windows.
+
+// Release builds on Windows are GUI programs without a console window.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod about;
 mod commands;
@@ -97,7 +100,7 @@ fn main() {
 
 		// The window icon is only used on X11; Wayland and the launcher use the
 		// installed desktop entry's icon.
-		let icon = image::load_from_memory(include_bytes!("../assets/icon.png"))
+		let icon = image::load_from_memory(include_bytes!("../assets/icons/256x256.png"))
 			.ok()
 			.map(|icon| std::sync::Arc::new(icon.into_rgba8()));
 

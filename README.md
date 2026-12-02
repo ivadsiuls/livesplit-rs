@@ -2,7 +2,7 @@
 
 # livesplit-rs
 
-A port of [LiveSplit](https://github.com/LiveSplit/LiveSplit), the speedrun timer, to Linux (and macOS), written in Rust with [GPUI](https://www.gpui.rs) and [GPUI Kit](https://gpui-kit.com).
+A port of [LiveSplit](https://github.com/LiveSplit/LiveSplit), the speedrun timer, to Linux, macOS and Windows, written in Rust with [GPUI](https://www.gpui.rs) and [GPUI Kit](https://gpui-kit.com).
 
 The timing, splits, comparisons and layout rendering come from [livesplit-core](https://github.com/LiveSplit/livesplit-core), the Rust engine behind LiveSplit One. Because of that, splits and layouts behave the same way they do in LiveSplit, and layouts look the same. This project supplies the desktop application around it: the windows, menus, editors, hotkeys and settings.
 
@@ -22,9 +22,23 @@ The timing, splits, comparisons and layout rendering come from [livesplit-core](
 - **Opens other timers' files**: LiveSplit `.lss` splits and splits from other timers (WSplit, SplitterZ, Llanfair, Urn, and more). Layouts open as LiveSplit `.lsl` and livesplit-core `.ls1l`. Layouts are saved as `.ls1l`, because livesplit-core cannot write `.lsl`.
 - **LiveSplit Server**: the same line-based TCP protocol on port 16834, so tools written for LiveSplit Server work with it.
 
-## Install
+This is an unofficial port and isn't affiliated with the LiveSplit project.
 
-You need a recent stable Rust toolchain (1.100 or newer).
+## Download
+
+Get the latest build from [Releases](https://github.com/ivadsiuls/livesplit-rs/releases):
+
+| Platform | File |
+| --- | --- |
+| Linux (x86_64) | `livesplit-rs_<version>_x86_64.AppImage`: make it executable (`chmod +x`) and run it |
+| Windows (x86_64) | `livesplit-rs_<version>_x64_en-US.msi` |
+| macOS (Apple Silicon and Intel) | `livesplit-rs_<version>_aarch64.dmg` or `..._x64.dmg` |
+
+The builds aren't code signed. On Windows, SmartScreen may warn the first time: choose "More info", then "Run anyway". On macOS, right-click the app and choose Open the first time, or run `xattr -dr com.apple.quarantine /Applications/livesplit-rs.app`. Global hotkeys on macOS need permission under System Settings > Privacy & Security > Accessibility (and Input Monitoring).
+
+## Build from source
+
+You need a recent stable Rust toolchain (1.100 or newer). On Linux:
 
 ```sh
 ./install.sh
@@ -89,7 +103,7 @@ hl.window_rule({ name = "livesplit-rs", match = { class = "livesplit-rs" }, floa
 - ASL auto splitters. They are C# scripts that read Windows process memory. livesplit-core's WebAssembly auto splitters could take their place.
 - speedrun.com, racing and sharing integrations
 - Always on Top on Wayland (use your compositor, see above)
-- macOS should build, since GPUI and livesplit-core both support it, but it is untested.
+- The macOS and Windows builds come from CI and haven't been tested on real machines yet.
 
 ## Development
 
@@ -98,6 +112,16 @@ cargo run --release -- path/to/splits.lss
 ```
 
 `LIVESPLIT_RS_OPEN=splits-editor|layout-editor|settings|about` opens that window at startup, which makes testing quicker.
+
+## Releasing
+
+Push a version tag and the [Release workflow](.github/workflows/release.yml) builds the AppImage, MSI and DMGs with [cargo-packager](https://github.com/crabnebula-dev/cargo-packager) and publishes them:
+
+```sh
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+To build a package locally, run `cargo build --release` and then `cargo packager --release --formats appimage` (or `wix` or `dmg` on those systems).
 
 ## License
 

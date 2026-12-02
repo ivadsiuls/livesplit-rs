@@ -242,6 +242,12 @@ impl AppState {
 		if !self.config.global_hotkeys {
 			return;
 		}
+		// macOS only delivers global key events to apps the user allowed in
+		// System Settings > Privacy & Security; this shows that prompt.
+		#[cfg(target_os = "macos")]
+		if livesplit_core::hotkey_system::check_permission().is_err() {
+			let _ = livesplit_core::hotkey_system::request_permission();
+		}
 		match HotkeySystem::with_config(HotkeySink(self.commands.clone()), self.config.hotkeys) {
 			Ok(system) => self.hotkeys = Some(system),
 			Err(error) => {
