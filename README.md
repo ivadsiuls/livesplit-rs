@@ -101,4 +101,4 @@ cargo run --release -- path/to/splits.lss
 
 ## License
 
-MIT. LiveSplit and livesplit-core are MIT licensed by their authors.
+MIT. LiveSplit and livesplit-core are MIT licensed by their authors. The app icon is LiveSplit's icon, from the LiveSplit repository.

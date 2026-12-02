@@ -95,6 +95,12 @@ fn main() {
 		})
 		.detach();
 
+		// The window icon is only used on X11; Wayland and the launcher use the
+		// installed desktop entry's icon.
+		let icon = image::load_from_memory(include_bytes!("../assets/icon.png"))
+			.ok()
+			.map(|icon| std::sync::Arc::new(icon.into_rgba8()));
+
 		let options = WindowOptions {
 			titlebar: None,
 			window_bounds: Some(WindowBounds::Windowed(Bounds::centered(None, window_size, cx))),
@@ -103,6 +109,7 @@ fn main() {
 			app_id: Some(windows::APP_ID.to_string()),
 			focus: true,
 			show: true,
+			icon,
 			..Default::default()
 		};
 		if let Err(error) = gpui_kit::open_window(options, cx, |window, cx| {

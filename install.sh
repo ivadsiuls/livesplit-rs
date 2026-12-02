@@ -15,6 +15,7 @@ install -Dm755 target/release/livesplit-rs "$prefix/bin/livesplit-rs"
 
 if [ "$(uname)" = "Linux" ]; then
 	install -Dm644 assets/icon.svg "$data/icons/hicolor/scalable/apps/livesplit-rs.svg"
+	install -Dm644 assets/icon.png "$data/icons/hicolor/256x256/apps/livesplit-rs.png"
 	sed "s|^Exec=livesplit-rs|Exec=$prefix/bin/livesplit-rs|" assets/livesplit-rs.desktop \
 		> "$data/applications/livesplit-rs.desktop"
 	chmod 644 "$data/applications/livesplit-rs.desktop"
